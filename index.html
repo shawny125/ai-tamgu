@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 탐구실 | 무료 시제품</title>
+<style>
+:root{--ink:#173047;--muted:#63788b;--bg:#f3f7fb;--paper:#fff;--line:#dfe7ed;--teal:#087c75;--pale:#eaf7f4;--blue:#225cb1}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;line-height:1.6}header{background:#14334b;color:white;padding:19px max(22px,calc((100vw - 1040px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:21px}header small{opacity:.8}.wrap{max-width:1040px;margin:30px auto;padding:0 18px}h1{font-size:28px;margin:0 0 8px}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 6px}p{margin:6px 0 12px}.sub,.hint{color:var(--muted)}.hint{font-size:13px}.tabs{display:flex;gap:8px;margin:24px 0 18px;flex-wrap:wrap}.tab,button{font:inherit;cursor:pointer}.tab{background:white;border:1px solid var(--line);padding:10px 17px;border-radius:10px;color:var(--ink)}.tab.active{background:var(--ink);color:white}.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:24px;margin-bottom:18px;box-shadow:0 5px 25px #19344a09}.stack{display:grid;gap:13px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:650px){.cols{grid-template-columns:1fr}header{padding:17px}.card{padding:17px}}label{font-weight:650;display:block;margin-bottom:5px}input[type=text],textarea,select,input[type=file]{width:100%;border:1px solid #cbd7e2;border-radius:9px;padding:11px;font:inherit;background:white;color:var(--ink)}textarea{resize:vertical;min-height:92px}input:focus,textarea:focus,select:focus{outline:2px solid #9bd8d3;border-color:var(--teal)}button.primary{background:var(--teal);color:white;border:0;border-radius:9px;padding:11px 17px;font-weight:650}button.secondary{background:white;color:var(--ink);border:1px solid #bdcad5;border-radius:9px;padding:10px 14px}button.danger{background:#fff4f3;color:#a33535;border:1px solid #f1c9c5;border-radius:9px;padding:8px 12px}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.notice{background:#ecf6ff;border-left:4px solid #5289c9;padding:13px 16px;border-radius:7px;margin:13px 0}.success{background:var(--pale);border:1px solid #c4e9e2;padding:14px;border-radius:10px}.warn{background:#fff7e8;border:1px solid #f3ddae;padding:13px;border-radius:9px}.hide{display:none!important}.chip{display:inline-block;border-radius:99px;background:#e7eef6;padding:3px 9px;font-size:12px;font-weight:600;margin-right:5px}.entry{border:1px solid var(--line);border-radius:11px;padding:15px;margin:11px 0}.entry pre{white-space:pre-wrap;word-break:break-word;font:inherit;margin:5px 0 10px}code{background:#eef3f7;border-radius:5px;padding:2px 5px;word-break:break-all}.rule{display:flex;gap:9px;align-items:flex-start;margin:8px 0}.rule input{margin-top:6px}.fine{font-size:12px;color:var(--muted)}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.kpi{display:flex;gap:12px;flex-wrap:wrap}.kpi span{background:#f1f6f9;border-radius:9px;padding:8px 13px;font-size:14px}.footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 0 38px}.status{font-weight:650;color:var(--teal)}
+</style>
+</head>
+<body>
+<header><div><strong>✦ AI 탐구실</strong> <small>무료 · 서버 없는 체험판</small></div><small>프로젝트 설계 → 탐구 기록 → 제출</small></header>
+<main class="wrap">
+<h1>AI를 활용하되, 판단은 스스로</h1><p class="sub">학생의 질문·출처 확인·자기 판단을 기록하는 탐구 활동 도구입니다.</p>
+<div class="notice"><b>이 시제품의 범위</b><br>실제 AI를 연결하거나 대화를 자동 수집하지 않습니다. 학생이 기존 AI를 사용하고, 중요한 질문과 검증한 출처를 직접 기록합니다. 기록은 현재 브라우저에만 임시 저장되며 교사에게 자동 전송되지 않습니다.</div>
+<div class="tabs"><button class="tab active" data-tab="teacher">① 교사: 프로젝트 만들기</button><button class="tab" data-tab="student">② 학생: 탐구 기록</button><button class="tab" data-tab="review">③ 교사: 제출 기록 확인</button></div>
+<section id="teacher" class="pane">
+ <div class="card stack">
+  <h2>새 탐구 프로젝트 만들기</h2>
+  <div><label for="pTitle">프로젝트 제목</label><input id="pTitle" type="text" value="세계 분쟁지역 탐구 프로젝트" maxlength="120"></div>
+  <div><label for="pDescription">활동 안내</label><textarea id="pDescription" maxlength="3000">분쟁지역을 조사하고 원인, 평화 수준, 주민들의 삶에 미친 영향을 분석해 보세요. AI는 자료 조사에 활용할 수 있지만 최종 판단은 스스로 내려야 합니다.</textarea></div>
+  <div><label for="pQuestions">활동 문항 (한 줄에 한 문항)</label><textarea id="pQuestions" style="min-height:155px" maxlength="4000">선정한 분쟁지역의 원인을 분석하시오.
+조사한 분쟁지역의 평화 수준을 소극적 평화/적극적 평화의 개념을 활용하여 평가하고 판단 근거를 구체적으로 서술하시오.
+선정한 분쟁이 해당 지역 주민들의 삶에 미친 영향을 두 가지 제시하고 그 사례를 들어 설명하시오.</textarea></div>
+  <div><label>AI 활용 원칙 (학생에게 안내)</label>
+   <div class="rule"><input type="checkbox" id="r1" checked><span>AI를 통해 자료와 개념을 조사하되 완성된 답안을 그대로 제출하지 않습니다.</span></div>
+   <div class="rule"><input type="checkbox" id="r2" checked><span>AI의 답변을 사실로 단정하지 않고 실제 출처를 열어 확인합니다.</span></div>
+   <div class="rule"><input type="checkbox" id="r3" checked><span>AI가 아닌 학생 스스로 최종적인 가치판단을 내립니다.</span></div>
+  </div>
+  <div class="actions"><button class="primary" id="create">프로젝트 링크 만들기</button><button class="secondary" id="preview">학생 화면 미리보기</button></div>
+  <div class="success hide" id="linkResult"><b>프로젝트 링크 생성 완료</b><p class="hint">이 링크를 학생들에게 배포하면 프로젝트 안내가 표시됩니다. 링크에 프로젝트 정보가 포함되므로 비밀정보는 넣지 마세요.</p><input type="text" id="madeLink" readonly aria-label="학생용 프로젝트 링크"><div class="actions" style="margin-top:10px"><button class="secondary" id="copyLink">링크 복사</button><button class="secondary" id="openLink">학생 페이지 열기</button></div><p class="fine" id="linkLength"></p></div>
+ </div>
+</section>
+<section id="student" class="pane hide">
+ <div class="card stack">
+  <div><span class="chip">학생용</span><h2 id="sTitle">세계 분쟁지역 탐구 프로젝트</h2><p id="sDescription" class="sub"></p></div>
+  <div id="sQuestions"></div>
+  <div class="notice" id="sRules"></div>
+  <div class="warn"><b>개인정보 주의</b><br>실명·학번·연락처 등 개인정보를 입력하지 마세요. 이 버전에서는 교사가 지정한 익명 코드만 사용하세요. 기록은 내 기기의 브라우저에만 저장됩니다.</div>
+  <div class="cols"><div><label for="studentCode">나의 익명 코드</label><input id="studentCode" type="text" maxlength="30" placeholder="예: TEST-01"></div><div><label for="qSelect">해당 문항</label><select id="qSelect"></select></div></div>
+  <hr><h3>AI를 활용한 주요 질문 기록</h3><p class="hint">ChatGPT나 Claude 등의 무료 서비스를 별도로 사용한 다음, 중요한 질문과 AI 답변의 요지를 기록해 주세요. 전체 대화를 자동 수집하지는 않습니다.</p>
+  <div class="actions"><a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a><a href="https://claude.ai" target="_blank" rel="noopener noreferrer">Claude 열기 ↗</a></div>
+  <div><label for="prompt">AI에게 입력한 주요 질문</label><textarea id="prompt" placeholder="예: 분쟁의 역사적 원인과 정치적 원인을 구분해서 설명해 줘."></textarea></div>
+  <div><label for="reply">AI 답변 중 참고한 정보 요약</label><textarea id="reply" placeholder="AI가 제공한 주요 사실과 설명을 적어 주세요."></textarea></div>
+  <div class="actions"><button class="secondary" id="addPrompt">질문 기록 추가</button></div>
+  <hr><h3>핵심 출처 확인 (문항당 1~2개 권장)</h3>
+  <div><label for="sourceUrl">직접 확인한 출처 URL</label><input type="text" id="sourceUrl" placeholder="https://..." maxlength="2000"></div>
+  <div><label for="sourceFact">출처에서 직접 확인한 사실</label><textarea id="sourceFact" placeholder="자료의 어떤 문장, 수치 또는 사실을 확인했나요?"></textarea></div>
+  <div><label for="compare">AI 설명과 비교</label><select id="compare"><option>대체로 일치함</option><option>일부 차이가 있음</option><option>일치하지 않음</option><option>아직 판단하기 어려움</option></select></div>
+  <div class="actions"><button class="secondary" id="addSource">출처 검증 기록 추가</button></div>
+  <hr><h3>나의 판단 (선택)</h3><p class="hint">이 문항에 대해 스스로 생각한 내용을 남길 수 있습니다. 정식 수행평가 답안 제출 기능은 아닙니다.</p><textarea id="studentView" placeholder="확인한 자료를 근거로 나는 ...라고 판단한다."></textarea><button class="secondary" id="saveView">나의 판단 저장</button>
+  <hr><h3>기록 현황</h3><div id="studentStats" class="kpi"></div><div id="recordList"></div>
+  <div class="actions"><button class="primary" id="export">기록 파일 내려받기 (.json)</button><button class="danger" id="clearStudent">이 기기의 현재 기록 삭제</button></div><p class="fine">제출 파일은 교사에게 학교에서 승인된 전달 방식으로 보내세요. 이 사이트에서 교사에게 자동 제출되지 않습니다.</p>
+ </div>
+</section>
+<section id="review" class="pane hide">
+ <div class="card stack"><h2>학생 기록 확인</h2><p class="sub">학생이 내려받은 JSON 기록 파일을 이 화면에서 열어봅니다. 별도 서버나 로그인은 사용하지 않습니다.</p>
+  <div><label for="importFile">학생이 제출한 .json 파일 선택</label><input type="file" id="importFile" accept=".json,application/json"></div><div id="importResult" class="hide"></div>
+  <div class="notice">이 시제품은 파일을 브라우저에서 읽고 화면에 표시할 뿐, 중앙 서버에 업로드하지 않습니다. 외부에서 받은 HTML·JSON 내용은 화면에서 문자로 처리하며 실행하지 않습니다.</div>
+ </div>
+</section>
+<p class="footer">AI 탐구실 · 비용 0원 시제품 · 실사용 전 개인정보 및 보안 검토 필요</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id); const PREFIX='ai-tamgu-v1';
+const defaults={id:'demo',title:'세계 분쟁지역 탐구 프로젝트',description:$('pDescription').value,questions:$('pQuestions').value.split('\n').filter(Boolean),rules:['AI를 통해 자료와 개념을 조사하되 완성된 답안을 그대로 제출하지 않습니다.','AI의 답변을 사실로 단정하지 않고 실제 출처를 열어 확인합니다.','AI가 아닌 학생 스스로 최종적인 가치판단을 내립니다.']};
+let currentProject=defaults,currentRecord=null,currentKey='';
+function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=String(txt);return x}
+function notify(msg){alert(msg)}
+function encode(obj){let u=new TextEncoder().encode(JSON.stringify(obj)),s='';for(const b of u)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function decode(s){let b=s.replace(/-/g,'+').replace(/_/g,'/');b+='='.repeat((4-b.length%4)%4);let bin=atob(b);let bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
+function validateProject(p){return p&&typeof p.title==='string'&&p.title.length<=120&&typeof p.description==='string'&&p.description.length<=3000&&Array.isArray(p.questions)&&p.questions.length<=30&&p.questions.every(q=>typeof q==='string'&&q.length<=1000)&&Array.isArray(p.rules)&&p.rules.length<=10&&p.rules.every(r=>typeof r==='string'&&r.length<=500)}
+function getConfig(){let a=[];if($('r1').checked)a.push(defaults.rules[0]);if($('r2').checked)a.push(defaults.rules[1]);if($('r3').checked)a.push(defaults.rules[2]);return {id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:$('pTitle').value.trim(),description:$('pDescription').value.trim(),questions:$('pQuestions').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30),rules:a}}
+function projectURL(p){let base=location.href.split('#')[0];return base+'#project='+encode(p)}
+function loadStudent(p){currentProject=p;$('sTitle').textContent=p.title;$('sDescription').textContent=p.description;$('sQuestions').replaceChildren(el('h3','','활동 문항'));let ol=el('ol');p.questions.forEach(q=>{ol.append(el('li','',q))});$('sQuestions').append(ol);$('sRules').replaceChildren(el('b','','AI 활용 원칙'));let ul=el('ul');p.rules.forEach(r=>ul.append(el('li','',r)));$('sRules').append(ul);$('qSelect').replaceChildren();p.questions.forEach((q,i)=>{let opt=el('option','',`${i+1}번 · ${q.slice(0,40)}`);opt.value=String(i);$('qSelect').append(opt)});let code= sessionStorage.getItem(PREFIX+'-code-'+p.id)||'';$('studentCode').value=code;syncRecord()}
+function storageKey(){return PREFIX+'-record-'+currentProject.id+'-'+$('studentCode').value.trim()}
+function blankRecord(){return {format:'ai-tamgu-record-v1',project:currentProject,studentCode:$('studentCode').value.trim(),createdAt:new Date().toISOString(),prompts:[],sources:[],views:{}}}
+function syncRecord(){const code=$('studentCode').value.trim();if(!code){currentRecord=null;currentKey='';renderEntries();return}sessionStorage.setItem(PREFIX+'-code-'+currentProject.id,code);currentKey=storageKey();try{currentRecord=JSON.parse(localStorage.getItem(currentKey))||'null';if(!currentRecord||currentRecord.format!=='ai-tamgu-record-v1')currentRecord=blankRecord()}catch{currentRecord=blankRecord()}$('studentView').value=currentRecord.views[$('qSelect').value]||'';renderEntries()}
+function save(){if(!currentRecord)return;try{localStorage.setItem(currentKey,JSON.stringify(currentRecord))}catch(e){notify('브라우저 저장 공간이 부족하거나 저장이 제한되었습니다. 파일로 내려받아 보관해 주세요.')}}
+function needCode(){if(!$('studentCode').value.trim()){notify('먼저 익명 코드를 입력해 주세요.');$('studentCode').focus();return false}if(!currentRecord)syncRecord();return true}
+function addPrompt(){if(!needCode())return;let prompt=$('prompt').value.trim(),reply=$('reply').value.trim();if(!prompt){notify('AI에게 입력한 질문을 작성해 주세요.');return}currentRecord.prompts.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),questionIndex:Number($('qSelect').value),prompt,reply,at:new Date().toISOString()});save();$('prompt').value='';$('reply').value='';renderEntries()}
+function addSource(){if(!needCode())return;let url=$('sourceUrl').value.trim(),fact=$('sourceFact').value.trim();let parsed;try{parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw Error()}catch{notify('http:// 또는 https:// 로 시작하는 정상적인 주소를 입력해 주세요.');return}if(!fact){notify('출처에서 직접 확인한 사실을 작성해 주세요.');return}currentRecord.sources.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),questionIndex:Number($('qSelect').value),url:parsed.href,fact,comparison:$('compare').value,at:new Date().toISOString()});save();$('sourceUrl').value='';$('sourceFact').value='';renderEntries()}
+function renderEntries(){let root=$('recordList');root.replaceChildren();let p=currentRecord?.prompts||[],s=currentRecord?.sources||[];$('studentStats').replaceChildren(el('span','',`질문 기록 ${p.length}개`),el('span','',`출처 검증 ${s.length}개`));if(!currentRecord)return;let selected=Number($('qSelect').value),items=[...p.filter(x=>x.questionIndex===selected).map(x=>({...x,type:'prompt'})),...s.filter(x=>x.questionIndex===selected).map(x=>({...x,type:'source'}))].sort((a,b)=>a.at.localeCompare(b.at));if(!items.length)root.append(el('p','hint','이 문항에 저장한 기록이 없습니다.'));items.forEach(x=>{let wrap=el('div','entry');wrap.append(el('span','chip',x.type==='prompt'?'AI 질문 기록':'출처 검증'));wrap.append(el('span','fine',new Date(x.at).toLocaleString('ko-KR')));if(x.type==='prompt'){wrap.append(el('pre','',x.prompt));if(x.reply)wrap.append(el('pre','hint','AI 답변 요약: '+x.reply))}else{let a=el('a','','출처 열기 ↗');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';wrap.append(el('div'));wrap.append(a,el('pre','',x.fact),el('p','hint','비교: '+x.comparison))}let btn=el('button','danger','이 항목 삭제');btn.type='button';btn.addEventListener('click',()=>{if(!confirm('이 기록을 삭제할까요?'))return;let arr=x.type==='prompt'?'prompts':'sources';currentRecord[arr]=currentRecord[arr].filter(y=>y.id!==x.id);save();renderEntries()});wrap.append(btn);root.append(wrap)})}
+function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('hide',p.id!==tab));scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+$('create').onclick=()=>{let p=getConfig();if(!p.title||!p.questions.length){notify('제목과 최소 한 개의 활동 문항을 작성해 주세요.');return}let url=projectURL(p);$('madeLink').value=url;$('linkResult').classList.remove('hide');$('linkLength').textContent=url.length>1800?'주의: 링크가 길어 일부 메신저에서 공유가 어려울 수 있어요. 문항을 짧게 줄여 주세요.':'';loadStudent(p)};
+$('preview').onclick=()=>{let p=getConfig();if(!p.title)return notify('프로젝트 제목을 입력해 주세요.');loadStudent(p);switchTab('student')};
+$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('madeLink').value);notify('링크를 복사했어요.')}catch{$('madeLink').select();notify('링크를 선택했어요. 직접 복사해 주세요.')}};
+$('openLink').onclick=()=>{location.href=$('madeLink').value;handleHash();switchTab('student')};
+$('studentCode').addEventListener('change',syncRecord);$('qSelect').addEventListener('change',()=>{if(currentRecord)$('studentView').value=currentRecord.views[$('qSelect').value]||'';renderEntries()});
+$('addPrompt').onclick=addPrompt;$('addSource').onclick=addSource;$('saveView').onclick=()=>{if(!needCode())return;currentRecord.views[$('qSelect').value]=$('studentView').value;save();notify('이 기기에 저장했습니다.')};
+$('clearStudent').onclick=()=>{if(!needCode())return;if(confirm('현재 코드의 기록을 이 브라우저에서 모두 지울까요? 제출 파일은 삭제되지 않습니다.')){localStorage.removeItem(currentKey);syncRecord()}};
+$('export').onclick=()=>{if(!needCode())return;currentRecord.views[$('qSelect').value]=$('studentView').value;save();let blob=new Blob([JSON.stringify(currentRecord,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AI탐구기록-'+currentRecord.studentCode.replace(/[^a-zA-Z0-9가-힣_-]/g,'_')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+function textField(parent,label,value){parent.append(el('h3','',label),el('p','',value||'(기록 없음)'))}
+$('importFile').addEventListener('change',async e=>{let file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024){notify('시제품에서는 2MB 이하 파일만 열 수 있습니다.');return}let r;try{r=JSON.parse(await file.text());if(r.format!=='ai-tamgu-record-v1'||!validateProject(r.project)||typeof r.studentCode!=='string'||!Array.isArray(r.prompts)||!Array.isArray(r.sources)||r.prompts.length>500||r.sources.length>500||r.prompts.some(x=>typeof x.prompt!=='string'||x.prompt.length>20000)||r.sources.some(x=>typeof x.fact!=='string'||x.fact.length>20000))throw Error()}catch{notify('AI 탐구실에서 내려받은 정상적인 기록 파일이 아닙니다.');return}let box=$('importResult');box.replaceChildren();box.classList.remove('hide');textField(box,'프로젝트',r.project.title);textField(box,'학생 익명 코드',r.studentCode);box.append(el('p','hint',`질문 ${r.prompts.length}개 · 출처 확인 ${r.sources.length}개`));for(let i=0;i<r.project.questions.length;i++){let sec=el('div','entry');sec.append(el('h3','',`${i+1}번 문항 · ${r.project.questions[i]}`));r.prompts.filter(x=>x.questionIndex===i).forEach(x=>{textField(sec,'질문',x.prompt);textField(sec,'AI 답변 요약',x.reply)});r.sources.filter(x=>x.questionIndex===i).forEach(x=>{textField(sec,'확인한 출처',x.url);textField(sec,'확인한 사실',x.fact);textField(sec,'AI 설명과 비교',x.comparison)});let view=r.views&&typeof r.views[i]==='string'?r.views[i]:'';if(view)textField(sec,'학생의 판단',view);box.append(sec)}});
+function handleHash(){let h=location.hash;if(!h.startsWith('#project='))return;try{let p=decode(h.slice(9));if(!validateProject(p))throw Error();loadStudent(p);switchTab('student')}catch{notify('유효하지 않은 프로젝트 링크입니다.')}}
+loadStudent(defaults);handleHash();window.addEventListener('hashchange',handleHash);
+</script>
+</body></html>
